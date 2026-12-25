@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'self' blob:; media-src blob:">
+<title>LinkedIn Thought Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>LinkedIn Thought Generator</h1><p>Turn a note, photo or voice clip into a post.</p></header>
+<p id="status" role="status"></p>
+<main>
+<section>
+  <details><summary>Gemini API key (blank = Demo Mode)</summary>
+    <label>Your key<input id="key" type="password" autocomplete="off"></label>
+    <label>Model<input id="model" value="gemini-3.7-flash"></label>
+    <small>Kept only for this tab and sent only to Google. Never save it in these files.</small>
+  </details>
+  <label>Your thought, context or transcript<textarea id="input" rows="6" maxlength="6000" placeholder="I completed an AWS cloud security project…"></textarea></label>
+  <label>Image (optional, under 8 MB)<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <label>Audio (up to 60 seconds)<input id="audio" type="file" accept="audio/*"></label>
+  <div class="row"><button id="record">Record</button><button id="transcribe">Transcribe audio</button></div>
+  <audio id="player" controls hidden></audio>
+  <div class="row">
+    <label>Tone<select id="tone"><option>Professional</option><option>Formal</option><option>Inspirational</option><option>Confident</option><option>Educational</option><option>Friendly</option><option>Storytelling</option><option>Technical</option><option>Reflective</option><option>Concise</option></select></label>
+    <label>Style<select id="style"><option>Professional Journey</option><option>Achievement Announcement</option><option>Project Showcase</option><option>Technical Explanation</option><option>Learning Experience</option><option>Internship Update</option><option>Certification Announcement</option><option>Hackathon Experience</option><option>Personal Reflection</option><option>Thought Leadership</option></select></label>
+    <label>Words<input id="words" type="number" min="30" max="600" value="120"></label>
+  </div>
+  <button id="generate" class="primary">Generate 3 posts</button>
+</section>
+<section>
+  <div id="tabs" class="row"></div>
+  <label>Your post<textarea id="post" rows="16" placeholder="Your post will appear here."></textarea></label>
+  <small id="count"></small>
+  <div class="row"><button data-adjust="Shorten it by about 30%">Shorten</button><button data-adjust="Expand it without adding new facts">Expand</button><button data-adjust="words">Fit word count</button></div>
+  <div class="row"><button id="copy">Copy</button><button id="tags">Copy hashtags</button><button id="download">Download TXT</button></div>
+  <div class="row"><button id="create">Create Post on LinkedIn</button><button id="open" class="primary">Copy &amp; Open LinkedIn</button></div>
+</section>
+</main>
+<section id="past"><h2>History</h2><div id="history"></div><button id="clear">Clear history</button></section>
+<script src="app.js"></script>
+</body>
+</html>

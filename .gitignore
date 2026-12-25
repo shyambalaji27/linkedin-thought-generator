@@ -1,9 +1,0 @@
-node_modules/
-dist/
-uploads/
-credentials/
-service-account*.json
-*.pem
-.env
-.env.*
-!.env.example
